@@ -15,25 +15,32 @@
 <body>
   <main>
     <h1>Watch in Edio</h1>
-    <p id="status" role="status">Open this lesson in Edio, or install Edio from Google Play.</p>
-    <a id="open" hidden>Open in Edio</a>
-    <a id="install" hidden>Install from Google Play</a>
+    <p id="status" role="status">Opening lesson…</p>
+    <a id="continue" hidden>Continue to Edio</a>
   </main>
   <script>
     const videoId = new URLSearchParams(location.search).get('v');
+    const status = document.getElementById('status');
     if (/^[A-Za-z0-9_-]{11}$/.test(videoId ?? '')) {
-      const open = document.getElementById('open');
-      const install = document.getElementById('install');
+      const next = document.getElementById('continue');
       const playUrl = new URL('https://play.google.com/store/apps/details');
       playUrl.searchParams.set('id', 'com.salona94.edio');
       playUrl.searchParams.set('referrer', 'edio_video=' + videoId);
-      install.href = playUrl.href;
-      open.href = 'intent://watch?v=' + videoId +
-        '#Intent;scheme=edio;package=com.salona94.edio;end';
-      open.hidden = false;
-      install.hidden = false;
+      if (/Android/i.test(navigator.userAgent)) {
+        const intent = 'intent://watch?v=' + videoId +
+          '#Intent;scheme=edio;package=com.salona94.edio;';
+        next.href = intent + 'S.browser_fallback_url=' + encodeURIComponent(playUrl.href) + ';end';
+        next.hidden = false;
+        // A blocked automatic launch must not send an installed user to Play.
+        location.replace(intent + 'end');
+      } else {
+        next.href = playUrl.href;
+        next.textContent = 'View on Google Play';
+        next.hidden = false;
+      }
+      status.textContent = 'If the lesson does not open, tap below.';
     } else {
-      document.getElementById('status').textContent = 'This lesson link is invalid.';
+      status.textContent = 'This lesson link is invalid.';
     }
   </script>
 </body>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening Edio</title>
+  <style>
+    body { background: #111; color: #f6f6f8; font: 1rem system-ui, sans-serif; margin: 0; }
+    main { max-width: 30rem; margin: 12vh auto; padding: 1.5rem; }
+    a { display: inline-block; margin: .4rem .4rem .4rem 0; padding: .75rem 1rem; border-radius: .6rem;
+        background: #bfc3ff; color: #161841; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Opening Edio</h1>
+    <p id="status" role="status">Opening Google Play…</p>
+    <a id="install" href="https://play.google.com/store/apps/details?id=com.salona94.edio">Continue to Google Play</a>
+  </main>
+  <script>
+    const videoId = location.search.match(/^\?v=([A-Za-z0-9_-]{11})$/)?.[1];
+    const status = document.getElementById('status');
+    if (videoId) {
+      const install = document.getElementById('install');
+      const playUrl = new URL('https://play.google.com/store/apps/details');
+      playUrl.searchParams.set('id', 'com.salona94.edio');
+      playUrl.searchParams.set('referrer', 'edio_video=' + videoId);
+      install.href = playUrl.href;
+      location.replace(playUrl.href);
+    } else {
+      status.textContent = 'This lesson link is invalid.';
+      document.getElementById('install').hidden = true;
+    }
+  </script>
+</body>
+</html>

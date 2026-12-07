@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.salona94.edio",
+      "sha256_cert_fingerprints": [
+        "E6:0C:8F:DF:22:BE:22:1A:11:B4:FD:78:FD:5E:B4:F8:71:2A:72:BD:A9:A4:34:3F:70:9F:25:58:DC:12:FC:38"
+      ]
+    }
+  }
+]
